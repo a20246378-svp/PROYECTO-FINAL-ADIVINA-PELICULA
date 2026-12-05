@@ -1,2 +1,5 @@
-streamlit_option_menu
+streamlit
+streamlit-option-menu
+pandas
+openpyxl
 folium
