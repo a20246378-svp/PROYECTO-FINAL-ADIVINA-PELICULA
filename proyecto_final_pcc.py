@@ -6,7 +6,7 @@ import random
 import folium
 
 # Configuración de la página
-st.set_page_config(page_title="Luces, cámara y adivina la película", page_icon="🎬", layout="wide")
+st.set_page_config(page_title="🎬 Luces, cámara y adivina la película 🎬", layout="wide")
 
 # --- FUNCIONES AUXILIARES ---
 def normalizar_texto(texto):
@@ -109,7 +109,7 @@ def reiniciar_juego():
 
 # --- MENÚ HORIZONTAL (SOLO 2 OPCIONES) ---
 menu_seleccionado = option_menu(
-    menu_title="🎬 Luces, cámara y adivina la película",
+    menu_title="Bienvenidos a...",
     options=['Jugar', 'Reglas de juego'],
     icons=['controller', 'info-circle-fill'],
     menu_icon="camera-reels-fill",
