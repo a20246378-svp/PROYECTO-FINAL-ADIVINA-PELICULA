@@ -117,11 +117,7 @@ menu_seleccionado = option_menu(
     orientation="horizontal"
 )
 
-try:
     df = cargar_datos()
-except Exception as e:
-    st.error(f"No se pudo cargar el archivo Excel. Asegúrate de subir 'Base de datos-películas.xlsx' a GitHub. Error: {e}")
-    st.stop()
 
 # ==========================================================
 # SECCIÓN 1: JUGAR
@@ -141,7 +137,7 @@ if menu_seleccionado == 'Jugar':
 
     # --- FASE: SELECCIÓN DE GÉNERO ---
     if st.session_state.fase == 'inicio':
-        st.markdown("<h1 style='text-align: center; font-size: 38px;'>BIENVENIDO AL DESAFÍO DE CINE 🍿</h1>", unsafe_allow_html=True)
+        st.markdown("<h1 style='text-align: center; font-size: 38px;'>🎬 LUCES, CÁMARA Y ADIVINA LA PELÍCULA 🎬</h1>", unsafe_allow_html=True)
         
         texto_intro = """
         Pon a prueba tus conocimientos cinematográficos. Elige uno de nuestros 
