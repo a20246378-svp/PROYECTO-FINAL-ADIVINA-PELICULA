@@ -1,7 +1,7 @@
 [theme]
 primaryColor="#99181c"
 backgroundColor="#730507"
-secondaryBackgroundColor="#78b6f2"
+secondaryBackgroundColor="#376aa9"
 textColor="#FFFFFF"
 font = "Verdana"
 codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
