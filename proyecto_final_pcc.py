@@ -178,5 +178,3 @@ if menu_seleccionado == 'Jugar':
             f"<h2 style='text-align: center;'>🎥 RONDA {st.session_state.ronda + 1} DE 5 — Intento {st.session_state.intento}</h2>",
             unsafe_allow_html=True
         )
-
-        col_izq, col_centro, col_
