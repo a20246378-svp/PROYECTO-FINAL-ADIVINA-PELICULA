@@ -198,7 +198,7 @@ if menu_seleccionado == 'Jugar':
                     st.caption("⚠️ Esta película no tiene coordenadas registradas para generar el mapa.")
                 
                 st.markdown(
-                    f"<div style='background-color: #f0f2f6; padding: 15px; border-radius: 10px; text-align: justify; font-size: 16px; margin-top: 10px;'>"
+                    f"<div style='background-color: #961212; padding: 15px; border-radius: 10px; text-align: justify; font-size: 16px; margin-top: 10px;'>"
                     f"<b>📖 Pista 3 (Trama):</b> {fila['Trama']}</div><br>",
                     unsafe_allow_html=True
                 )
@@ -239,7 +239,7 @@ if menu_seleccionado == 'Jugar':
         if st.session_state.acierto_actual:
             col_izq, col_centro, col_der = st.columns([1, 2, 1])
             with col_centro:
-                st.success("🎉 ¡Felicidades por tus 100 puntos!")
+                st.success("🎉 ¡Felicidades por tus 100 puntos! 🎉")
 
         # SOLO SI NO ACIERTA EN LA PISTA 3
         else:
