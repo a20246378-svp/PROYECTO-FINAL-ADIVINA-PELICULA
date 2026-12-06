@@ -2,5 +2,6 @@
 primaryColor="#99181c"
 backgroundColor="#730507"
 secondaryBackgroundColor="#E8E3D9"
+textColor="#FFC940"
 font = "Verdana"
 codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap"
