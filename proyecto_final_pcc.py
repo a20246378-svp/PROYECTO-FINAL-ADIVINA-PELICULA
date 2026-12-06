@@ -24,7 +24,7 @@ def normalizar_texto(texto):
 
 @st.cache_data
 def cargar_datos():
-    nombre_archivo = 'Base_datos_películas.xlsx'
+    nombre_archivo = 'Base de datos-películas.xlsx'
     df = pd.read_excel(nombre_archivo)
     df.columns = df.columns.str.strip()
     df['Género'] = df['Género'].astype(str).str.strip()
@@ -239,18 +239,14 @@ if menu_seleccionado == 'Jugar':
         fila = st.session_state.peliculas_partida.iloc[st.session_state.ronda]
         titulo_real = str(fila['Películas']).strip()
 
-        # CASO A: Acierta en el Intento 1 o Intento 2 -> Solo mensaje de felicidades
-        if st.session_state.acierto_actual and st.session_state.intento in [1, 2]:
+        if st.session_state.acierto_actual:
+            # Si acierta en el intento 1, 2 o 3: solo muestra este mensaje
             col_izq, col_centro, col_der = st.columns([1, 2, 1])
             with col_centro:
                 st.success("🎉 ¡Felicidades por tus 100 puntos!")
-
-        # CASO B: Llega al Intento 3 (acierte o falle) -> Muestra póster y ficha completa
         else:
-            if st.session_state.acierto_actual:
-                st.success(f"🎉 ¡Felicidades por tus 100 puntos! La película era **{titulo_real}**.")
-            else:
-                st.error(f"❌ Incorrecto. La película correcta era: **{titulo_real}**")
+            # Si falla los 3 intentos: muestra el director, póster y demás datos
+            st.error(f"❌ Incorrecto. La película correcta era: **{titulo_real}**")
 
             col1, col2 = st.columns([1, 2])
             with col1:
@@ -260,6 +256,7 @@ if menu_seleccionado == 'Jugar':
                 st.subheader("📌 Ficha y datos curiosos")
                 texto_ficha = f"""
                 <b>🎬 Director:</b> {fila['Director']} ({fila['Año']})<br><br>
+                <b>🎭 Actores principales:</b> {fila['Actores principales']}<br><br>
                 <b>💬 Frase icónica:</b> <i>"{fila['Frases icónicas']}"</i><br><br>
                 <b>📖 Sinopsis:</b> {fila['Trama']}
                 """
@@ -359,7 +356,7 @@ if menu_seleccionado == 'Jugar':
 # ==========================================================
 # SECCIÓN 2: REGLAS DEL JUEGO
 # ==========================================================
-elif menu_seleccionado == 'Reglas del Juego':
+else:
     st.markdown("<h1 style='text-align: center; font-size: 38px;'>📖 REGLAS DEL JUEGO</h1>", unsafe_allow_html=True)
     
     col_izq, col_centro, col_der = st.columns([1, 2, 1])
