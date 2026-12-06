@@ -117,7 +117,7 @@ menu_seleccionado = option_menu(
     orientation="horizontal"
 )
 
-    df = cargar_datos()
+df = cargar_datos()
 
 # ==========================================================
 # SECCIÓN 1: JUGAR
