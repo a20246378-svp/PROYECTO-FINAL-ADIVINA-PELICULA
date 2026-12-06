@@ -206,7 +206,7 @@ if menu_seleccionado == 'Jugar':
             # FORMULARIO DE RESPUESTA
             with st.form(key=f"form_ronda_{st.session_state.ronda}_int_{st.session_state.intento}"):
                 respuesta = st.text_input("¿Cuál es la película?")
-                submit = st.form_submit_button("✨ Adivinar película", use_container_width=True)
+                submit = st.form_submit_button("✨ Adivinar película ✨", use_container_width=True)
 
                 if submit:
                     if not respuesta.strip():
