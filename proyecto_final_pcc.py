@@ -198,7 +198,7 @@ if menu_seleccionado == 'Jugar':
                     st.caption("⚠️ Esta película no tiene coordenadas registradas para generar el mapa.")
                 
                 st.markdown(
-                    f"<div style='background-color: #961212; padding: 15px; border-radius: 10px; text-align: justify; font-size: 16px; margin-top: 10px;'>"
+                    f"<div style='background-color: ##1f2a3d; padding: 15px; border-radius: 10px; text-align: justify; font-size: 16px; margin-top: 10px;'>"
                     f"<b>📖 Pista 3 (Trama):</b> {fila['Trama']}</div><br>",
                     unsafe_allow_html=True
                 )
