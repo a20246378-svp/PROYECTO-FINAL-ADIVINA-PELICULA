@@ -333,14 +333,14 @@ if menu_seleccionado == 'Jugar':
                 ultima_fila = st.session_state.peliculas_partida.iloc[-1]
                 st.success("🎉 ¡EXCELENTE TRABAJO! Acertaste 4 o más películas.")
                 st.markdown(
-                    f"<div style='text-align: justify; font-size: 16px; background-color: #f0f2f6; padding: 15px; border-radius: 10px;'>"
+                    f"<div style='text-align: justify; font-size: 16px; background-color: #B02828; padding: 15px; border-radius: 10px;'>"
                     f"<b>🎬 Dato curioso sobre el rodaje de '{ultima_fila['Películas']}':</b> {ultima_fila['Curiosidad del rodaje']}</div><br>",
                     unsafe_allow_html=True
                 )
             elif st.session_state.peli_extra is not None:
                 peli_extra = st.session_state.peli_extra
                 st.markdown(
-                    f"<div style='text-align: justify; font-size: 16px; background-color: #f0f2f6; padding: 15px; border-radius: 10px;'>"
+                    f"<div style='text-align: justify; font-size: 16px; background-color: #B02828; padding: 15px; border-radius: 10px;'>"
                     f"<b>💡 Dato curioso sobre el director ({peli_extra['Director']}):</b> {peli_extra['Curiosidad director']}</div><br>",
                     unsafe_allow_html=True
                 )
