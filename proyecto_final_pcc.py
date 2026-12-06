@@ -360,9 +360,9 @@ else:
         reglas_texto = """
         <b>1. Selección de género:</b> Elige entre Romance, Terror o Ciencia ficción. El sistema seleccionará 5 películas al azar de nuestra base de datos.<br><br>
         <b>2. Tres intentos por ronda:</b><br>
-        • <b>Intento 1:</b> Recibes el nombre del director.<br>
-        • <b>Intento 2:</b> Se revela otra película del director y los actores principales.<br>
-        • <b>Intento 3:</b> Se despliega un mapa interactivo con las nacionalidades del elenco y la trama de la película.<br><br>
+        • <b>Intento 1:</b> Recibes el nombre del director como pista. Si fallas, reciben un dato de otra obra hecha del mismo director.<br>
+        • <b>Intento 2:</b> Recibes los actores principales como pista. Si fallas, se muestra el mapa interactivo con las nacionalidades del elenco.<br>
+        • <b>Intento 3:</b> Recibes la trama de la película como pista. Si fallas, se muestra la información general de la película (director, frase icónica, sipnosis y el poster) y enlace del teaser.<br><br>
         <b>3. Puntaje:</b> Cada película adivinada suma <b>100 puntos</b> (máximo 500 puntos en las 5 rondas).<br><br>
         <b>4. Ronda Extra:</b> Si obtienes 3 aciertos o menos, accederás a una pregunta final sobre una escena recortada por <b>50 puntos adicionales</b>.
         """
