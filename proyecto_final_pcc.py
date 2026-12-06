@@ -6,9 +6,9 @@ import random
 import folium
 
 # Configuración de la página
-st.set_page_config(page_title="Luces, cámara y adivina la película", page_icon="🎬", layout="wide")
+st.set_page_config(page_title="🎬 Luces, cámara y adivina la película 🎬", layout="wide")
 
-# --- FUNCIONES AUXILIARES ---
+# FUNCIONES AUXILIARES 
 def normalizar_texto(texto):
     if not isinstance(texto, str):
         return ""
