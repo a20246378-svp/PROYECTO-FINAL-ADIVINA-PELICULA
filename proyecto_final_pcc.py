@@ -140,10 +140,10 @@ if menu_seleccionado == 'Jugar':
         st.markdown("<h1 style='text-align: center; font-size: 38px;'>🎬 LUCES, CÁMARA Y ADIVINA LA PELÍCULA 🎬</h1>", unsafe_allow_html=True)
         
         texto_intro = """
-        Pon a prueba tus conocimientos cinematográficos. Elige uno de nuestros 
-        géneros disponibles y demuestra cuánto sabes adivinando 5 películas 
-        seleccionadas al azar con ayuda de pistas sobre su director, elenco, 
-        mapa de nacionalidades y trama.
+        Pon a prueba tus conocimientos en torno a películas estrenadas entre 
+        los años 2021 y 2025. Elige uno de nuestros géneros disponibles y 
+        demuestra cuánto sabes adivinando 5 películas seleccionadas al azar 
+        con ayuda de pistas sobre su director, elenco, mapa de nacionalidades y trama.
         """
         col_izq, col_centro, col_der = st.columns([1, 2, 1])
         with col_centro:
