@@ -107,11 +107,11 @@ def reiniciar_juego():
     st.session_state.acierto_actual = False
     st.session_state.peli_extra = None
 
-# --- MENÚ HORIZONTAL (SOLO 2 OPCIONES) ---
+# --- MENÚ HORIZONTAL (ESTILO PLANTILLA) ---
 menu_seleccionado = option_menu(
     menu_title="🎬 Luces, cámara y adivina la película",
-    options=['Jugar', 'Reglas de juego'],
-    icons=['controller', 'info-circle-fill'],
+    options=['Jugar', 'Reglas del Juego', 'Catálogo'],
+    icons=['controller', 'info-circle-fill', 'film'],
     menu_icon="camera-reels-fill",
     default_index=0,
     orientation="horizontal"
@@ -178,3 +178,203 @@ if menu_seleccionado == 'Jugar':
             f"<h2 style='text-align: center;'>🎥 RONDA {st.session_state.ronda + 1} DE 5 — Intento {st.session_state.intento}</h2>",
             unsafe_allow_html=True
         )
+
+        col_izq, col_centro, col_der = st.columns([1, 3, 1])
+        with col_centro:
+            if st.session_state.mensaje_feedback:
+                st.warning(st.session_state.mensaje_feedback)
+
+            # INTENTO 1: DIRECTOR
+            st.info(f"🎬 **Pista 1 (Director):** {fila['Director']}")
+
+            # INTENTO 2: ACTORES
+            if st.session_state.intento >= 2:
+                st.caption(f"💡 Dato curioso: Otra obra de {fila['Director']} es **{fila['Película del director']}**")
+                st.info(f"🎭 **Pista 2 (Actores principales):** {fila['Actores principales']}")
+
+            # INTENTO 3: MAPA (USANDO components.html) + TRAMA
+            if st.session_state.intento == 3:
+                st.write(f"🗺️ **Ubicación de los actores:** {fila['Nacionalidad (Estado)']}")
+                mapa_html = generar_mapa_html(fila)
+                if mapa_html:
+                    components.html(mapa_html, height=400)
+                else:
+                    st.caption("⚠️ Esta película no tiene coordenadas registradas para generar el mapa.")
+                
+                st.markdown(
+                    f"<div style='background-color: #f0f2f6; padding: 15px; border-radius: 10px; text-align: justify; font-size: 16px; margin-top: 10px;'>"
+                    f"<b>📖 Pista 3 (Trama):</b> {fila['Trama']}</div><br>",
+                    unsafe_allow_html=True
+                )
+
+            # FORMULARIO DE RESPUESTA
+            with st.form(key=f"form_ronda_{st.session_state.ronda}_int_{st.session_state.intento}"):
+                respuesta = st.text_input("¿Cuál es la película?")
+                submit = st.form_submit_button("✨ Adivinar película", use_container_width=True)
+
+                if submit:
+                    if not respuesta.strip():
+                        st.warning("Por favor, escribe el nombre de una película.")
+                    else:
+                        if normalizar_texto(respuesta) == titulo_comparar:
+                            st.session_state.puntaje += 100
+                            st.session_state.aciertos += 1
+                            st.session_state.acierto_actual = True
+                            st.session_state.mensaje_feedback = ""
+                            st.session_state.fase = 'resultado_ronda'
+                            st.rerun()
+                        else:
+                            if st.session_state.intento < 3:
+                                st.session_state.intento += 1
+                                st.session_state.mensaje_feedback = "❌ ¡Incorrecto! Se ha desbloqueado una nueva pista."
+                                st.rerun()
+                            else:
+                                st.session_state.acierto_actual = False
+                                st.session_state.mensaje_feedback = ""
+                                st.session_state.fase = 'resultado_ronda'
+                                st.rerun()
+
+    # --- FASE: RESULTADO DE LA RONDA (PÓSTER + BOTÓN TRÁILER) ---
+    elif st.session_state.fase == 'resultado_ronda':
+        fila = st.session_state.peliculas_partida.iloc[st.session_state.ronda]
+        titulo_real = str(fila['Películas']).strip()
+
+        if st.session_state.acierto_actual:
+            st.success(f"✅ ¡Correcto! La película era **{titulo_real}**. Has ganado **100 puntos**.")
+        else:
+            st.error(f"❌ Incorrecto. La película correcta era: **{titulo_real}**")
+
+        col1, col2 = st.columns([1, 2])
+        with col1:
+            if pd.notna(fila['Imagen del póster']):
+                st.image(str(fila['Imagen del póster']).strip(), caption=titulo_real, width=250)
+        with col2:
+            st.subheader("📌 Ficha y datos curiosos")
+            texto_ficha = f"""
+            <b>🎬 Director:</b> {fila['Director']} ({fila['Año']})<br><br>
+            <b>💬 Frase icónica:</b> <i>"{fila['Frases icónicas']}"</i><br><br>
+            <b>📖 Sinopsis:</b> {fila['Trama']}
+            """
+            st.markdown(f"<div style='text-align: justify; font-size: 17px;'>{texto_ficha}</div><br>", unsafe_allow_html=True)
+
+            # Botón estilo plantilla para ver el tráiler
+            if pd.notna(fila['Teaser']):
+                st.link_button("🎥 Ver Tráiler / Teaser en YouTube", str(fila['Teaser']).strip(), use_container_width=True)
+
+        st.divider()
+        col_b1, col_b2, col_b3 = st.columns([1, 2, 1])
+        with col_b2:
+            if st.button("Siguiente ronda ➡️", use_container_width=True, type="primary"):
+                if st.session_state.ronda < 4:
+                    st.session_state.ronda += 1
+                    st.session_state.intento = 1
+                    st.session_state.fase = 'jugando'
+                else:
+                    if st.session_state.aciertos >= 4:
+                        st.session_state.fase = 'fin'
+                    else:
+                        # Filtrar películas con respuesta válida (Sí/No)
+                        df_validas = st.session_state.df_genero[st.session_state.df_genero['Respuestas'].notna()]
+                        if len(df_validas) == 0:
+                            df_validas = st.session_state.df_genero
+                        st.session_state.peli_extra = df_validas.sample(n=1).iloc[0]
+                        st.session_state.fase = 'ronda_extra'
+                st.rerun()
+
+    # --- FASE: RONDA EXTRA (CON ENLACE A ESCENA RECORTADA EN DRIVE) ---
+    elif st.session_state.fase == 'ronda_extra':
+        peli_extra = st.session_state.peli_extra
+        st.markdown("<h2 style='text-align: center;'>🎲 RONDA EXTRA DE 1 PREGUNTA (+50 PUNTOS)</h2>", unsafe_allow_html=True)
+        
+        col_izq, col_centro, col_der = st.columns([1, 2, 1])
+        with col_centro:
+            st.warning("Acertaste 3 o menos películas. ¡Responde esta pregunta sobre una escena para ganar 50 puntos extra!")
+            st.subheader(f"🎬 Película: {peli_extra['Películas']}")
+
+            # Integración de enlace a Google Drive igual que en tu plantilla
+            if pd.notna(peli_extra['Escena recortada']):
+                st.link_button(
+                    "🎞️ Ver escena recortada en Google Drive",
+                    str(peli_extra['Escena recortada']).strip(),
+                    use_container_width=True
+                )
+
+            st.info(f"❓ **Pregunta:** {peli_extra['Pregunta de escena']}")
+            respuesta_usuario = st.radio("¿Cuál es tu respuesta?", ["Sí", "No"], horizontal=True)
+
+            if st.button("Enviar respuesta final", use_container_width=True, type="primary"):
+                resp_normal = normalizar_texto(respuesta_usuario)
+                resp_correcta = normalizar_texto(str(peli_extra['Respuestas']))
+
+                if resp_normal == resp_correcta:
+                    st.session_state.puntaje += 50
+                    st.session_state.mensaje_feedback = "✅ ¡Correcto en la ronda extra! Ganaste 50 puntos."
+                else:
+                    st.session_state.mensaje_feedback = f"❌ Incorrecto. La respuesta correcta era: **{peli_extra['Respuestas']}**."
+                
+                st.session_state.fase = 'fin'
+                st.rerun()
+
+    # --- FASE: PANTALLA FINAL ---
+    elif st.session_state.fase == 'fin':
+        st.balloons()
+        st.markdown("<h1 style='text-align: center;'>🏁 FIN DE LA PARTIDA 🏁</h1>", unsafe_allow_html=True)
+
+        col_izq, col_centro, col_der = st.columns([1, 2, 1])
+        with col_centro:
+            if st.session_state.mensaje_feedback:
+                if "✅" in st.session_state.mensaje_feedback:
+                    st.success(st.session_state.mensaje_feedback)
+                else:
+                    st.error(st.session_state.mensaje_feedback)
+
+            st.metric("🏆 Puntuación Final Acumulada", f"{st.session_state.puntaje} puntos")
+            st.write(f"**Aciertos totales:** {st.session_state.aciertos} de 5 películas")
+
+            if st.session_state.aciertos >= 4:
+                ultima_fila = st.session_state.peliculas_partida.iloc[-1]
+                st.success("🎉 ¡EXCELENTE TRABAJO! Acertaste 4 o más películas.")
+                st.markdown(
+                    f"<div style='text-align: justify; font-size: 16px; background-color: #f0f2f6; padding: 15px; border-radius: 10px;'>"
+                    f"<b>🎬 Dato curioso sobre el rodaje de '{ultima_fila['Películas']}':</b> {ultima_fila['Curiosidad del rodaje']}</div><br>",
+                    unsafe_allow_html=True
+                )
+            elif st.session_state.peli_extra is not None:
+                peli_extra = st.session_state.peli_extra
+                st.markdown(
+                    f"<div style='text-align: justify; font-size: 16px; background-color: #f0f2f6; padding: 15px; border-radius: 10px;'>"
+                    f"<b>💡 Dato curioso sobre el director ({peli_extra['Director']}):</b> {peli_extra['Curiosidad director']}</div><br>",
+                    unsafe_allow_html=True
+                )
+
+            if st.button("🔄 Volver a jugar", use_container_width=True, type="primary"):
+                reiniciar_juego()
+                st.rerun()
+
+# ==========================================================
+# SECCIÓN 2: REGLAS DEL JUEGO
+# ==========================================================
+elif menu_seleccionado == 'Reglas del Juego':
+    st.markdown("<h1 style='text-align: center; font-size: 38px;'>📖 REGLAS DEL JUEGO</h1>", unsafe_allow_html=True)
+    
+    col_izq, col_centro, col_der = st.columns([1, 2, 1])
+    with col_centro:
+        reglas_texto = """
+        <b>1. Selección de género:</b> Elige entre Romance, Terror o Ciencia ficción. El sistema seleccionará 5 películas al azar de nuestra base de datos.<br><br>
+        <b>2. Tres intentos por ronda:</b><br>
+        • <b>Intento 1:</b> Recibes el nombre del director.<br>
+        • <b>Intento 2:</b> Se revela otra película del director y los actores principales.<br>
+        • <b>Intento 3:</b> Se despliega un mapa interactivo con las nacionalidades del elenco y la trama de la película.<br><br>
+        <b>3. Puntaje:</b> Cada película adivinada suma <b>100 puntos</b> (máximo 500 puntos en las 5 rondas).<br><br>
+        <b>4. Ronda Extra:</b> Si obtienes 3 aciertos o menos, accederás a una pregunta final sobre una escena recortada por <b>50 puntos adicionales</b>.
+        """
+        st.markdown(f"<div style='text-align: justify; font-size: 17px;'>{reglas_texto}</div>", unsafe_allow_html=True)
+
+# ==========================================================
+# SECCIÓN 3: CATÁLOGO DE PELÍCULAS
+# ==========================================================
+else:
+    st.markdown("<h1 style='text-align: center; font-size: 38px;'>🎞️ EXPLORA NUESTRA BASE DE DATOS</h1>", unsafe_allow_html=True)
+    genero_cat = st.selectbox("Filtrar por género:", df['Género'].unique().tolist())
+    df_cat = df[df['Género'] == genero_cat]
+    st.dataframe(df_cat[['Películas', 'Género', 'Año', 'Director', 'Actores principales']], use_container_width=True, hide_index=True)
